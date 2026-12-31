@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atrasos de entrega</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Onde as entregas atrasam?</h1>
+  </header>
+
+  <main>
+    <div class="controles">
+      <label>Ano:
+        <select id="ano"><option value="">Todos</option></select>
+      </label>
+      <button id="simular">▶ Simular ao vivo</button>
+    </div>
+
+    <section id="indicadores">
+      <p>Pedidos entregues<br><strong id="total">...</strong></p>
+      <p>Taxa de atraso<br><strong id="taxa">...</strong></p>
+      <p>Nota no prazo<br><strong id="notaPrazo">...</strong></p>
+      <p>Nota com atraso<br><strong id="notaAtraso">...</strong></p>
+    </section>
+
+    <section id="graficos">
+      <h2>Atraso por estado</h2>
+      <canvas id="graficoEstados"></canvas>
+    </section>
+  </main>
+
+  <footer>
+    <p>Dados: Brazilian E-Commerce Public Dataset by Olist (Kaggle), licença CC BY-NC-SA 4.0.</p>
+  </footer>
+
+  <div id="popup"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
