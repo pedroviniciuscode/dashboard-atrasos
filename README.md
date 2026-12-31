@@ -2,7 +2,7 @@
 
 **Pergunta:** onde os pedidos mais atrasam e como isso afeta a avaliação do cliente?
 
-**Acesse o dashboard:** https://seu-usuario.github.io/dashboard-atrasos/
+**Acesse o dashboard:** https://pedroviniciuscode.github.io/dashboard-atrasos/
 
 ## Achados
 - AL, MA e SE têm as maiores taxas de atraso.
@@ -13,7 +13,7 @@ Revisar os prazos prometidos e a logística nesses estados.
 
 ## Funcionalidades
 - Indicadores e ranking de atraso por estado, com filtro por ano
-- Simulação ao vivo, que sorteia pedidos da base e mostra notificações
+- Simulação ao vivo, que sorteia pedidos da base, mostra notificações e atualiza os indicadores e o gráfico por estado
 
 ## Dados
 Brazilian E-Commerce Public Dataset by Olist (Kaggle), pedidos de 2016 a 2018, licença CC BY-NC-SA 4.0.
