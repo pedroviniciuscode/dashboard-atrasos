@@ -98,6 +98,22 @@ function novoPedido() {
   escrever('notaPrazo', media(noPrazo.map(d => d.nota)));
   escrever('notaAtraso', media(atrasados.map(d => d.nota)));
 
+  const porEstado = {};
+  for (const d of simulados) {
+    porEstado[d.uf] ??= { total: 0, atrasados: 0 };
+    porEstado[d.uf].total++;
+    if (d.atrasado) porEstado[d.uf].atrasados++;
+  }
+
+  const top = Object.entries(porEstado)
+    .map(([uf, r]) => ({ uf, taxa: 100 * r.atrasados / r.total, total: r.total }))
+    .sort((a, b) => b.taxa - a.taxa || b.total - a.total)
+    .slice(0, 10);
+
+  grafico.data.labels = top.map(r => r.uf);
+  grafico.data.datasets[0].data = top.map(r => r.taxa.toFixed(1));
+  grafico.update();
+
   popup.textContent = `Cliente de ${pedido.uf} deu nota ${pedido.nota} ⭐ ` +
     (pedido.atrasado ? '(entrega atrasada)' : '(entrega no prazo)');
   popup.classList.add('visivel');
@@ -111,7 +127,8 @@ function parar() {
 }
 
 botao.addEventListener('click', () => {
-  if (timer) return atualizar(); // para e volta aos dados completos
+  if (!listaAtual.length) return; 
+  if (timer) return atualizar(); 
   simulados = [];
   novoPedido();
   timer = setInterval(novoPedido, 3000);
